@@ -2,7 +2,7 @@ import jwt from "jsonwebtoken";
 
 export function login(req, res) {
   const { password } = req.body || {};
-  const adminPassword = process.env.ADMIN_PASSWORD || "admin123";
+  const adminPassword = process.env.ADMIN_PASSWORD;
   const jwtSecret = process.env.JWT_SECRET || "vimaru-jwt-secret-change-me";
   const expiresIn = process.env.JWT_EXPIRES_IN || "2h";
 
