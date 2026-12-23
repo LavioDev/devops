@@ -1,0 +1,19 @@
+services:
+  auth-service:
+    build: ./auth-service
+    ports: ["5000:5000"]
+    env_file: ./auth-service/.env
+    environment:
+      JWT_SECRET: 1274a83e128e4a59780c4863eaf82af4901672651e1bdd525311d92f91f06f03
+
+  backend:
+    build: ./backend
+    ports: ["4000:4000"]
+    environment:
+      JWT_SECRET: 1274a83e128e4a59780c4863eaf82af4901672651e1bdd525311d92f91f06f03
+    volumes:
+      - ./backend/data:/app/data
+
+  frontend:
+    build: ./frontend
+    ports: ["3000:3000"]
